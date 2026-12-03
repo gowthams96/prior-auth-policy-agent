@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from prior-auth!")
+"""Prior-authorization policy agent (LangGraph). See README.md."""
