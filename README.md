@@ -81,7 +81,8 @@ cost:
 ```sh
 uv run python scripts/run_toy.py --thread-id demo-1 --fake \
   "Lumbar MRI after 8 weeks of low back pain despite physical therapy"
-uv run python scripts/run_toy.py --thread-id demo-2 --fake no "Hearing aids"   # -> insufficient evidence
+uv run python scripts/run_toy.py --thread-id demo-2 --fake --fake-grade no \
+  "Hearing aids for age-related hearing loss"     # grade says no -> insufficient evidence
 ```
 
 Crash a run and resume it:

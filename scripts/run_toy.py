@@ -7,7 +7,8 @@
 
 A thread with an unfinished checkpoint (after a crash or a killed process) is
 resumed; the request argument is then not needed. Add --fake to use a scripted
-model (no API key, no cost), and --fake-delay 10 to have time to kill a run.
+model (no API key, no cost), --fake-grade no for the not-relevant path, and
+--fake-delay 10 to have time to kill a run.
 Real runs read ANTHROPIC_API_KEY / MODEL_NAME from .env and never print the key.
 Each run writes traces/<run_id>.jsonl.
 """
@@ -57,12 +58,9 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="raise right after the retrieve node's checkpoint is saved",
     )
+    parser.add_argument("--fake", action="store_true", help="scripted model: no API key, no cost")
     parser.add_argument(
-        "--fake",
-        choices=["yes", "no"],
-        nargs="?",
-        const="yes",
-        help="scripted model; its grade reply (default: yes)",
+        "--fake-grade", choices=["yes", "no"], default="yes", help="fake model's grade reply"
     )
     parser.add_argument(
         "--fake-delay", type=float, default=0.0, help="seconds per fake model call (to kill a run)"
@@ -75,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.fake:
         from prior_auth.fake_model import FakeAnthropic
 
-        client = FakeAnthropic(grade_reply=args.fake, delay=args.fake_delay)
+        client = FakeAnthropic(grade_reply=args.fake_grade, delay=args.fake_delay)
     else:
         client = real_client()
     model = args.model or os.environ.get("MODEL_NAME", DEFAULT_MODEL)

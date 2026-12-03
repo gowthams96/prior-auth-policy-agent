@@ -152,3 +152,20 @@ def test_script_crash_and_resume_across_processes(tmp_path):
     assert resumed.returncode == 0, resumed.stderr
     assert "Resuming thread 'proc' at ['grade']" in resumed.stdout
     assert HUMAN_DECIDES in resumed.stdout
+
+
+def test_script_fake_flag_before_request(tmp_path, capsys):
+    """--fake is a plain flag, so a request right after it is not swallowed."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("run_toy", ROOT / "scripts" / "run_toy.py")
+    run_toy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run_toy)
+    common = ["--db", str(tmp_path / "cp.sqlite"), "--traces-dir", str(tmp_path / "t")]
+    assert run_toy.main(["--thread-id", "f1", "--fake", MRI, *common]) == 0
+    assert HUMAN_DECIDES in capsys.readouterr().out
+    request = "Hearing aids for age-related hearing loss"
+    assert (
+        run_toy.main(["--thread-id", "f2", "--fake", "--fake-grade", "no", request, *common]) == 0
+    )
+    assert "Answer:\ninsufficient evidence" in capsys.readouterr().out
