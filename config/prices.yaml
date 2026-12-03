@@ -1,0 +1,32 @@
+# USD per million tokens (MTok), base (uncached, non-batch, global) rates.
+# Source: https://platform.claude.com/docs/en/about-claude/pricing
+# Verified: 2026-11-21. Keys are API model IDs.
+#
+# Not modeled here: prompt-cache writes/reads, Batch API (50% off),
+# fast mode, and the 1.1x inference_geo="us" multiplier.
+# Retired models (Opus 4.1, Opus 4, Sonnet 4) are omitted.
+source: https://platform.claude.com/docs/en/about-claude/pricing
+verified: 2026-11-21
+models:
+  claude-fable-5-2:   {input: 8.00, output: 40.00}
+  claude-mythos-5-2:  {input: 8.00, output: 40.00}
+  claude-fable-5-1:   {input: 10.00, output: 50.00}
+  claude-mythos-5-1:  {input: 10.00, output: 50.00}
+  claude-fable-5:     {input: 10.00, output: 50.00}
+  claude-mythos-5:    {input: 10.00, output: 50.00}
+  claude-opus-5-5:    {input: 4.00, output: 20.00}
+  claude-opus-5:      {input: 5.00, output: 25.00}
+  claude-opus-4-8:    {input: 5.00, output: 25.00}
+  claude-opus-4-7:    {input: 5.00, output: 25.00}
+  claude-opus-4-6:    {input: 5.00, output: 25.00}
+  claude-opus-4-5:    {input: 5.00, output: 25.00}
+  claude-sonnet-5-5:  {input: 2.00, output: 10.00}
+  claude-sonnet-5:    {input: 2.00, output: 10.00}
+  claude-sonnet-4-6:  {input: 3.00, output: 15.00}
+  claude-sonnet-4-5:  {input: 3.00, output: 15.00}
+  # Prompts over 100,000 input tokens are billed at the long_context rates.
+  claude-haiku-5-5:
+    input: 0.10
+    output: 0.50
+    long_context: {threshold_tokens: 100000, input: 0.50, output: 2.50}
+  claude-haiku-4-5:   {input: 1.00, output: 5.00}
